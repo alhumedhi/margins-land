@@ -64,3 +64,46 @@
 }
 .reel.large,.reel:fullscreen{position:fixed;inset:0;width:100%;height:100%;margin:0;max-width:none;z-index:100}
 body:has(.large){overflow:hidden}
+
+.invitation{width:min(90%,1024px);gap:clamp(32px,5vw,64px);padding-top:12px}
+.invitation h1{font-size:clamp(36px,4.6vw,57px);letter-spacing:-.046em}
+.invitation .venue{margin-top:-5px}
+.invitation section{justify-content:space-between;gap:8px}
+.reel{aspect-ratio:5/3;flex:none;margin-bottom:0}
+#request{margin-top:4px;column-gap:clamp(10px,1.3vw,20px)}
+.count button{width:40px;line-height:1;transition:color .18s}
+.count span{font:italic 18px "EB Garamond";margin-right:3px}
+.count button:disabled{opacity:.42;cursor:default}
+.count button:enabled:hover{color:#fce240}
+#guest{line-height:44px}
+#guest:focus{border-color:#fce240;outline:none}
+.send{position:relative;transition:background .18s}
+.send span{display:inline-block;transition:transform .18s}
+.send:is(:hover,:focus-visible) span{transform:translate(2px,-2px)}
+.send small{position:absolute;bottom:calc(100% + 6px);right:0;white-space:nowrap;pointer-events:none;background:#fce240;color:black;font:13px/1.3 Inter,sans-serif;padding:6px 9px;opacity:0;transition:opacity .15s}
+.send:is(:hover,:focus-visible) small{opacity:1}
+.invitation .extras a{font:italic 17px/1.25 "EB Garamond";color:#dad7cd;text-decoration:none;padding-top:0}
+.invitation .extras a:is(:hover,:focus-visible){color:#fce240;text-decoration:underline}
+@media(min-width:761px){
+.invitation{grid-template-columns:1fr 1fr}
+.print{align-self:start}
+.invitation section{min-height:100%}
+}
+@media(max-width:760px){
+.invitation{width:min(90%,440px);gap:16px;padding-top:0}
+.invitation .print{max-width:min(65%,26svh)}
+.invitation h1{font-size:clamp(33px,10vw,48px)}
+.invitation .reel{margin-bottom:6px}
+#request{column-gap:6px}
+.count button{width:36px}
+.invitation .extras a{padding:8px 0}
+}
+@media(max-width:365px){.count button{width:30px}.count span{font-size:16px}}
+.invitation .when .venue{margin-top:4px}
+.extras span{display:none}
+@media(hover:none){
+.invitation .extras{display:flex;align-items:center;justify-content:space-between}
+.extras span{display:inline;font:13px Inter,sans-serif;color:#c3bfb6}
+.send:hover:not(:focus-visible) small{opacity:0}
+}
+@media(min-width:761px){.screening nav.mast{height:clamp(104px,11vw,136px)}}

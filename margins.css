@@ -154,3 +154,93 @@ body:not(.page1) nav.mast{position:relative;left:auto;transform:none;margin-bott
 @media(min-width:761px){
   .page1::before{content:"";position:absolute;inset:0 0 auto;height:180px;pointer-events:none;background:linear-gradient(#0006,transparent)}
 }
+
+/* Common masthead and responsive editorial pages */
+:root{--accent:#fce240;--gutter:min(90%,1120px)}
+.page4,.page3{--accent:#bc1420}
+body nav.mast{width:var(--gutter);font-size:clamp(17px,1.7vw,22px);letter-spacing:-.03em}
+.mast :is(a,summary),.volumes a,.page2 main a{transition:color .18s;text-underline-offset:.2em}
+.mast :is(a,summary):is(:hover,:focus-visible),.mast [aria-current],.mast .current-volume summary,.volumes a:hover,.page2 main a:hover{color:var(--accent)}
+.mast [aria-current],.mast .current-volume summary,.mast a:not(.home):hover{text-decoration:underline;text-decoration-thickness:1px}
+.mast details{position:relative}
+.mast details aside{top:100%;left:-12px;padding:8px 12px 12px;line-height:1.15;font-style:normal}
+.mast details[open] aside{animation:appear .18s ease-out}
+.mast details b{transition:transform .18s}
+.mast details[open] b{transform:rotate(135deg)}
+.page1 .hero img,.mast .home img{transition:transform .22s}
+.page1 .hero img:hover,.mast .home:hover img{transform:rotate(-3deg) scale(1.035)}
+:is(.page1,.page2,.page4) main{display:block;width:var(--gutter)}
+.page1 .hero{width:min(90%,490px)}
+.page1 .hero p{margin:14px auto 0;font-size:clamp(21px,2.1vw,28px);line-height:1.16;text-wrap:balance}
+.page1 .hero h1{line-height:0}
+.page1 .hero img{width:clamp(180px,19vw,241px)}
+.page1 main{padding:0}
+.page1{background:black url(media/1-0.jpg) center/cover no-repeat}
+.page1 video{transition:opacity .28s}
+.page1 video.ending{opacity:0}
+.page2 main,.page4 main{max-width:1024px}
+.page4 main{max-width:960px}
+.page4 h1{font-size:clamp(27px,2.6vw,36px);max-width:27em;margin:24px auto 48px;text-wrap:balance;line-height:1.12}
+.page4 .grid{grid-template-columns:1.1fr 1fr;align-items:start}
+.page4 article,.page2 .grid p{font:clamp(16px,1.35vw,19px)/1.48 Inter,sans-serif;letter-spacing:-.02em}
+.page4 article p{margin:0 0 1.15em;letter-spacing:inherit}
+.page4 figure{margin:0}
+.page4 figure img{aspect-ratio: .937;object-fit:cover;object-position:top}
+.page4 figcaption{font:14px/1.35 Inter,sans-serif;margin-top:10px;letter-spacing:-.02em}
+.page2 main>a:first-child{display:none}
+.page2 h1{font-size:min(11vw,125px);margin:0 0 32px;line-height:1}
+.page2 main>p{font:clamp(18px,1.8vw,23px)/1.32 'EB Garamond';margin:8px 0;letter-spacing:-.025em}
+.page2 .grid{gap:48px 9%;margin-top:56px}
+.page2 .grid a{text-decoration:none;display:block}
+.page2 .grid h2{font:clamp(20px,2.2vw,28px)/1.2 Inter,sans-serif;letter-spacing:-.05em;margin:0 0 20px}
+.page2 .grid img{height:clamp(240px,32vw,385px);object-fit:contain;display:block}
+.page2 .grid p{margin:16px 0 0}
+.game-preview{position:relative;display:block}
+.game-preview span{position:absolute;inset:0;display:grid;grid-template-rows:32px 1fr;background:black;text-align:center;opacity:0;transition:opacity .2s;color:white;font:italic 20px 'EB Garamond'}
+.game-preview span img{grid-area:2/1;height:100%!important;min-height:0;position:absolute;opacity:0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+.page2 article:first-child img{transition:transform .9s ease-out}
+.page2 article:first-child a:hover img{transform:rotate(12deg)}
+.page2 a:hover .game-preview span{opacity:1}
+.page2 a:hover .game-preview span img{animation:garment 4.5s infinite}
+.page2 a:hover .game-preview span img:nth-child(2){animation-delay:1.5s}
+.page2 a:hover .game-preview span img:nth-child(3){animation-delay:3s}
+@keyframes garment{0%,30%{opacity:1}34%,100%{opacity:0}}
+}
+.volumes{display:flex;justify-content:space-between;align-items:center;width:var(--gutter);margin:0 auto;padding:32px 0 56px;font-size:clamp(17px,2vw,25px);gap:24px;position:relative}
+.volumes a{text-decoration:none}
+.volumes a:last-child{text-align:right}
+.volumes [aria-current]{color:#aaa}
+.photos{gap:16px}
+.brands img{object-fit:contain}
+.page5 .desktop :is(.n60,.n62){left:56px!important}
+.page5 .desktop :is(.n59,.n63){left:366px!important}
+.page5 .desktop :is(.n61,.n64){left:676px!important}
+.page5 .desktop :is(.n62,.n63,.n64){top:2257px!important}
+.page5 .desktop :is(.n59,.n60,.n61,.n62,.n63,.n64),.photos img{transition:transform .22s}
+.page5 .desktop :is(.n59,.n60,.n61,.n62,.n63,.n64):hover,.photos img:hover{transform:translateY(-4px)}
+@media(min-width:761px){
+body nav.mast{height:clamp(104px,11vw,136px)}
+body .mast .home{width:clamp(82px,10.6vw,136px)}
+.page2 nav.mast,.page4 nav.mast{position:relative;left:auto;transform:none}
+.page2 main{margin-top:20px}
+}
+@media(max-width:760px){
+.page4 .grid,.page2 .grid{grid-template-columns:1fr;gap:32px}
+.page4 h1{margin:12px auto 32px}
+.page4 figure{grid-row:1;max-width:360px;justify-self:center}
+.page2 .grid{margin-top:36px}
+.page2 h1{margin-bottom:20px}
+.page2 .grid img{height:min(78vw,360px)}
+body:not(.page1) nav.mast,.page1 nav.mast{width:90%;font-size:clamp(14px,4.2vw,19px)}
+.page1 nav.mast{grid-template-areas:"library . rsvp" "lab about social"!important}
+.page1 nav.mast .lab{justify-self:start}
+.page1 .mast .screen{justify-self:end}
+.page1 .mast .about{justify-self:center}
+.page1 .hero p{max-width:18em}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
+.game-preview span img{inset:0}
+.page1 .hero p{text-shadow:0 1px 5px #000,0 1px 14px #0009}
+@media(min-width:761px) and (max-width:880px){body nav.mast{gap:12px;font-size:16px}}
+@media(max-width:360px){body:not(.page1) nav.mast .home{width:60px}}

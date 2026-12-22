@@ -45,3 +45,12 @@ if (document.body.classList.contains('page5')) {
   window.addEventListener('scroll', scrollColors, {passive:true})
   window.addEventListener('resize', scrollColors)
 }
+
+if (film && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  film.addEventListener('timeupdate', () => {
+    film.classList.toggle('ending', film.duration - film.currentTime < .45)
+  })
+}
+library.addEventListener('focusout', event => {
+  if (event.relatedTarget && !library.contains(event.relatedTarget)) library.open = false
+})

@@ -1,28 +1,11 @@
 const find = selector => document.querySelector(selector)
-const clasps = document.querySelectorAll('.clasp')
-const frames = document.querySelectorAll('.frames img')
-let selected = -1
-function reveal(index) {
-  frames.forEach((frame,i) => frame.classList.toggle('active', i === index))
-}
-function selectFrame(index) {
-  selected = index
-  clasps.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)))
-  reveal(index)
-}
-clasps.forEach((button,i) => {
-  button.onpointerenter = e => { if (selected === -1 && e.pointerType === 'mouse') reveal(i) }
-  button.onpointerleave = () => reveal(selected)
-  button.onclick = () => selectFrame(selected === i ? -1 : i)
-})
-document.addEventListener('click', e => { if (!e.target.closest('.clasp')) selectFrame(-1) })
-document.addEventListener('keydown', e => { if (e.key === 'Escape') selectFrame(-1) })
 const count = find('output')
 let seats = 1
 function adjust(change) {
-  seats = Math.max(1, seats + change)
+  seats = Math.min(3, Math.max(1, seats + change))
   count.value = seats
   find('#less').disabled = seats === 1
+  find('#more').disabled = seats === 3
 }
 find('#more').onclick = () => adjust(1)
 find('#less').onclick = () => adjust(-1)
@@ -30,45 +13,55 @@ const guest = find('#guest')
 guest.oninput = () => guest.setCustomValidity('')
 find('#request').onsubmit = event => {
   event.preventDefault()
-  const name = guest.value.trim()
-  if (!name) {
-    guest.setCustomValidity('Please enter your name.')
+  const email = guest.value.trim()
+  if (!email) {
+    guest.setCustomValidity('Please enter your email.')
     return guest.reportValidity()
   }
   const subject = 'The Shanghai Cut RSVP · February 7, 2027'
-  const body = `Hi Margins,\n\nI’d like to request ${seats} ${seats === 1 ? 'seat' : 'seats'} for The Shanghai Cut on February 7 at 7 PM. Please let me know if you can confirm and where to go.\n\nThank you,\n${name}`
+  const body = `Hi Margins,\n\nI’d like to request ${seats} ${seats === 1 ? 'seat' : 'seats'} for The Shanghai Cut on February 7 at 7 PM. Please let me know if you can confirm and where to go.\n\nContact: ${email}`
   find('#fallback').hidden = false
   location.href = 'mailto:margins.popup@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
 }
-const share = find('#share')
-share.onclick = async () => {
-  const url = 'https://margins.land/screening-rsvp/'
-  try {
-    await navigator.clipboard.writeText(url)
-    share.textContent = 'Link copied'
-    setTimeout(() => share.textContent = 'Copy screening link', 2200)
-  } catch {
-    window.prompt('Copy the screening link', url)
+const reel = find('.reel')
+const video = find('.reel video')
+const sound = find('#sound')
+const expand = find('#expand')
+function updateSound(){
+  const audible = !video.muted && !video.paused
+  sound.classList.toggle('audible', audible)
+  sound.setAttribute('aria-label', audible ? 'Mute teaser' : 'Turn sound on')
+}
+for(const event of ['playing','pause','volumechange']) video.addEventListener(event,updateSound)
+async function start(){
+  try { await video.play() }
+  catch {
+    video.muted = true
+    await video.play().catch(()=>{})
   }
+  updateSound()
 }
-
-// Start the film when the viewer reaches it. Respect manual pauses.
-const teaser = find('.teaser video')
-const motion = matchMedia('(prefers-reduced-motion: reduce)')
-let visible = false
-let manualPause = false
-teaser.addEventListener('pause', () => {
-  if (visible && !document.hidden) manualPause = true
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) start()
+sound.onclick = () => {
+  video.muted = !video.paused && !video.muted
+  start()
+}
+function syncSize(){
+  const large = document.fullscreenElement === reel || reel.classList.contains('large')
+  expand.classList.toggle('expanded',large)
+  expand.setAttribute('aria-label',large ? 'Close expanded teaser' : 'Expand teaser')
+}
+expand.onclick = async () => {
+  if(document.fullscreenElement === reel) await document.exitFullscreen()
+  else if(reel.classList.contains('large')) reel.classList.remove('large')
+  else {
+    if(video.paused) start()
+    try { await reel.requestFullscreen() }
+    catch { reel.classList.add('large') }
+  }
+  syncSize()
+}
+document.addEventListener('fullscreenchange',syncSize)
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){reel.classList.remove('large');syncSize()}
 })
-teaser.addEventListener('play', () => { manualPause = false })
-new IntersectionObserver(([entry]) => {
-  visible = entry.intersectionRatio >= .25
-  if (!visible) teaser.pause()
-  else if (!motion.matches && !manualPause && teaser.muted) teaser.play().catch(() => {})
-}, {threshold: [0, .25]}).observe(teaser)
-find('#return').onclick = event => {
-  event.preventDefault()
-  find('.booking').open = true
-  guest.focus({preventScroll:true})
-  find('#request').scrollIntoView({block:'center', behavior:motion.matches ? 'instant' : 'smooth'})
-}

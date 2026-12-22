@@ -14,7 +14,7 @@ document.addEventListener('keydown', event => {
     library.querySelector('summary').focus()
   }
 })
-const film = document.querySelector('video')
+const film = document.querySelector('.page1 video')
 if (film) {
   const button = document.querySelector('.playback')
   function sync() {

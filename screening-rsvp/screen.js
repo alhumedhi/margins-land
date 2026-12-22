@@ -58,3 +58,24 @@ share.onclick = async () => {
     window.prompt('Copy the screening link', url)
   }
 }
+
+// Start the film when the viewer reaches it. Respect manual pauses.
+const teaser = find('.teaser video')
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+let visible = false
+let manualPause = false
+teaser.addEventListener('pause', () => {
+  if (visible && !document.hidden) manualPause = true
+})
+teaser.addEventListener('play', () => { manualPause = false })
+new IntersectionObserver(([entry]) => {
+  visible = entry.intersectionRatio >= .25
+  if (!visible) teaser.pause()
+  else if (!motion.matches && !manualPause && teaser.muted) teaser.play().catch(() => {})
+}, {threshold: [0, .25]}).observe(teaser)
+find('#return').onclick = event => {
+  event.preventDefault()
+  find('.booking').open = true
+  guest.focus({preventScroll:true})
+  find('#request').scrollIntoView({block:'center', behavior:motion.matches ? 'instant' : 'smooth'})
+}

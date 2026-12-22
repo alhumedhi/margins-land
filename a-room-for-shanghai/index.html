@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>A screening invitation from Rayouf &amp; Olivia · Margins</title>
+<meta name="description" content="Would you host The Shanghai Cut? A short documentary from Margins about Shanghai, the qipao and the people keeping its craft alive.">
+<meta property="og:image" content="https://margins.land/screening-rsvp/poster.jpg">
+<link rel="icon" href="../media/1-2.png">
+<link rel="stylesheet" href="invitation.css">
+</head>
+<body>
+<header><a href="../" aria-label="Margins home"><img src="../media/1-2.png" alt="Margins"></a><a href="#hosting">Host a screening ↓</a></header>
+<main>
+<section class="opening">
+ <div>
+  <p class="by">A note from Rayouf &amp; Olivia</p>
+  <h1>Could we screen<br><em>The Shanghai Cut</em><br>at your place?</h1>
+  <p>We’re looking for a space on Sunday, February 7, 2027 at 7 PM. We’d love to bring our film and our community to you for an evening of fashion and conversation.</p>
+ </div>
+ <figure>
+  <video controls playsinline preload="metadata" poster="trailer.jpg" width="1500" height="900" src="trailer.mp4" aria-label="The Shanghai Cut trailer with English subtitles"></video>
+  <figcaption><button id="watch">▶ &nbsp; Play trailer</button><span>01:30</span></figcaption>
+ </figure>
+</section>
+<section class="story">
+ <figure><img src="../media/4-1.png" alt="Olivia and Rayouf on the steps of the Margins New York pop-up"><figcaption>Olivia &amp; Rayouf, Brooklyn, 2024</figcaption></figure>
+ <div>
+  <h2>It started with what<br> we brought <i>from home.</i></h2>
+  <p>When we moved to the US for college, Olivia would pack her suitcase with snacks from China. Rayouf would take friends to the Arabic coffee shops she’d found. Sharing a taste of home was how we got to know people.</p>
+  <p>Olivia grew up between Shanghai and San Francisco. Rayouf grew up between Riyadh, Berlin and Vienna. We started Margins to tell the stories behind the clothes we grew up around, and to meet the people making them elsewhere.</p>
+  <p>Since then we’ve interviewed more than 20 brands across 14 countries, made zines and hosted pop-ups in <a href="../volume1sf/">San Francisco</a> and <a href="../volume2nyc/">New York</a>. Now we’re bringing those conversations to the screen.</p>
+ </div>
+</section>
+<section class="film">
+ <div>
+  <h2>Nine hours to make a qipao. <i>Years to learn how.</i></h2>
+  <p>In Shanghai, Master Zhang tells us how long it takes to learn to make a dress a customer will be happy with. Then he tells us what worries him. Who will learn the craft next?</p>
+  <p>We follow that question from the worktable to a fashion history classroom and into the wardrobes of women who wear the qipao today. What does it mean for a new generation to call a style their own?</p>
+  <p class="spec">18 minutes · Mandarin and English · English subtitles</p>
+ </div>
+ <figure><img src="../screening-rsvp/poster.jpg" alt="The Shanghai Cut documentary poster"></figure>
+</section>
+<section id="hosting">
+ <div><p class="by">Sunday, February 7, 2027 · 7 PM</p>
+ <h2>Would you lend us<br><i>your space?</i></h2></div>
+ <div><p>We’d love to partner with a venue that can waive the rental fee for one evening. We’re looking for a room with seating, a screen or projector, and sound.</p>
+ <p>We’d handle invitations and RSVPs, introduce the film, and host a conversation afterward. We’d be happy to welcome your community alongside ours and credit you as our venue partner.</p>
+ <p>If that sounds like a fit, we’d love to hear how many people your space holds and what’s available on the 7th.</p>
+ <a class="contact" href="mailto:margins.popup@gmail.com?subject=Hosting%20The%20Shanghai%20Cut%20on%20February%207">Write to Rayouf &amp; Olivia ↗</a>
+ <p class="sign">Rayouf Alhumedhi &amp; Olivia Wang<br><a href="mailto:margins.popup@gmail.com">margins.popup@gmail.com</a></p></div>
+</section>
+</main>
+<script>
+const player=document.querySelector('video'), watch=document.querySelector('#watch')
+watch.onclick=()=>player.paused ? player.play().catch(()=>player.focus()) : player.pause()
+player.onplay=()=>watch.textContent='Ⅱ  Pause trailer'
+player.onpause=()=>watch.textContent=player.ended?'↻  Replay trailer':'▶  Play trailer'
+</script>
+</body></html>

@@ -36,3 +36,21 @@
 @media(prefers-reduced-motion:reduce){.print img,.print span,.rsvp span{transition:none}}
 @media(max-width:760px){.screening .mast .home{width:clamp(68px,20vw,98px)}.screening .mast{height:auto}}
 #request .rsvp:focus-visible{outline-color:#fff}
+.invitation{padding-bottom:clamp(52px,9vh,108px)}
+.invitation section{width:100%}
+.invitation h1{margin-top:0;margin-bottom:20px}
+.invitation time{margin:0 0 6px;font-size:clamp(22px,2.1vw,29px)}
+.print span{opacity:0;transition:opacity .2s,transform .25s}
+.print:hover span,.print:focus-visible span,.print[aria-pressed=true] span{opacity:1}
+.booking{margin-top:30px}
+.booking summary{display:inline-flex;align-items:center;justify-content:space-between;gap:46px;color:#0b0b09;background:#fce240;min-height:46px;padding:8px 18px;font:23px/1 "EB Garamond";letter-spacing:-.04em}
+.booking summary:focus-visible{outline-color:white}
+.booking summary span{transition:transform .2s}
+.booking[open] summary span{transform:rotate(45deg)}
+.booking[open] summary{color:#fce240;background:none;padding:0;gap:15px}
+.booking[open] #request{margin-top:12px}
+.teaser{width:min(87%,1000px);margin:0 auto 7vh}
+.teaser video{display:block;position:static;width:100%;height:auto;aspect-ratio:5/3;object-fit:contain;background:black;filter:none}
+.caption{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:19px;letter-spacing:-.03em}
+.caption a{padding:10px 0;text-decoration:none}
+@media(max-width:760px){.invitation{gap:24px;padding-bottom:48px}.invitation section{text-align:center}.invitation h1{margin-bottom:10px}.booking{margin-top:18px}.booking form{text-align:left}.teaser{width:94%}.invitation .extras{justify-content:center}.print{max-width:min(82%,38vh)}}

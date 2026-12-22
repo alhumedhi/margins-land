@@ -8,7 +8,7 @@
 <meta property="og:image" content="https://margins.land/screening-rsvp/poster.jpg">
 <link rel="icon" href="../media/1-2.png">
 <link rel="stylesheet" href="../margins.css?v=screen1">
-<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="screen.css?v=2">
 </head>
 <body class="screening">
 <nav class="mast" aria-label="Main">
@@ -27,11 +27,11 @@
     <span aria-hidden="true">+</span>
   </button>
   <section aria-labelledby="film">
-    <div class="kicker">Screening RSVP</div>
     <h1 id="film">The Shanghai Cut</h1>
-    <p class="synopsis">A Margins documentary about neo-Chinese fashion, told through the qipao across three generations of one family.</p>
-    <time datetime="2027-02-07T19:00">Sunday, February 7, 2027 <i>at</i> 7 PM</time>
+    <time datetime="2027-02-07T19:00">Sunday, February 7, 2027 at 7 PM</time>
     <p class="venue">Venue to be announced</p>
+    <details class="booking">
+      <summary>RSVP <span aria-hidden="true">+</span></summary>
     <form id="request">
       <label for="guest">Your name</label>
       <input id="guest" autocomplete="name" required maxlength="70" placeholder="First and last name">
@@ -41,8 +41,13 @@
       <div id="fallback" hidden role="status">No email app? Send your name and seat count to <a href="mailto:margins.popup@gmail.com">margins.popup@gmail.com</a>.</div>
     </form>
     <div class="extras"><a href="shanghai-cut.ics" download>Add to calendar</a><button type="button" id="share">Copy screening link</button></div>
+    </details>
   </section>
 </main>
-<script src="../layout.js?v=screen1"></script>
-<script src="screen.js"></script>
+<section class="teaser" aria-label="The Tailor, a 28-second teaser">
+  <video width="1500" height="900" playsinline muted loop controls preload="metadata" poster="tailor.jpg" src="tailor.mp4" aria-label="The Shanghai Cut teaser with English subtitles"></video>
+  <div class="caption"><i>The Tailor</i><a href="#request" id="return">RSVP ↑</a></div>
+</section>
+<script src="../layout.js?v=film2"></script>
+<script src="screen.js?v=2"></script>
 </body></html>

@@ -1,29 +1,22 @@
 const find = selector => document.querySelector(selector)
-const printButton = find('.print')
-const image = printButton.querySelector('img')
-function position(event) {
-  const box = printButton.getBoundingClientRect()
-  printButton.style.setProperty('--x', 100 * (event.clientX - box.left) / box.width + '%')
-  printButton.style.setProperty('--y', 100 * (event.clientY - box.top) / box.height + '%')
+const clasps = document.querySelectorAll('.clasp')
+const frames = document.querySelectorAll('.frames img')
+let selected = -1
+function reveal(index) {
+  frames.forEach((frame,i) => frame.classList.toggle('active', i === index))
 }
-function zoom(on) {
-  printButton.setAttribute('aria-pressed', String(on))
-  printButton.setAttribute('aria-label', (on ? 'Reduce' : 'Enlarge') + ' The Shanghai Cut poster')
-  printButton.querySelector('span').textContent = on ? '−' : '+'
-  if (on) {
-    image.removeAttribute('srcset')
-    image.src = 'the-shanghai-cut.png'
-  }
+function selectFrame(index) {
+  selected = index
+  clasps.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)))
+  reveal(index)
 }
-printButton.addEventListener('click', event => {
-  if (event.detail && event.target === image) position(event)
-  else printButton.removeAttribute('style')
-  zoom(printButton.getAttribute('aria-pressed') !== 'true')
+clasps.forEach((button,i) => {
+  button.onpointerenter = e => { if (selected === -1 && e.pointerType === 'mouse') reveal(i) }
+  button.onpointerleave = () => reveal(selected)
+  button.onclick = () => selectFrame(selected === i ? -1 : i)
 })
-printButton.addEventListener('pointermove', event => {
-  if (event.pointerType === 'mouse' && printButton.getAttribute('aria-pressed') === 'true') position(event)
-})
-document.addEventListener('keydown', event => { if (event.key === 'Escape') zoom(false) })
+document.addEventListener('click', e => { if (!e.target.closest('.clasp')) selectFrame(-1) })
+document.addEventListener('keydown', e => { if (e.key === 'Escape') selectFrame(-1) })
 const count = find('output')
 let seats = 1
 function adjust(change) {

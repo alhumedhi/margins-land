@@ -2,12 +2,8 @@
 .screening .mast{height:clamp(96px,16vh,142px)}
 .screening .home{width:108px}
 .invitation{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(46px,7vw,115px);align-items:center;max-width:1080px;width:87%;padding:2vh 0 7vh}
-.print{padding:0;position:relative;border:0;overflow:hidden;cursor:zoom-in;background:#fce240;width:100%;max-width:56vh;justify-self:end}
-.print img{display:block;width:100%;height:auto;transform-origin:var(--x,50%) var(--y,37%);transition:transform .38s cubic-bezier(.22,.7,.25,1)}
-.print[aria-pressed=true]{cursor:zoom-out}
-.print[aria-pressed=true] img{transform:scale(2.15)}
-.print span{position:absolute;right:12px;top:12px;display:grid;place-items:center;background:#10100f;color:#fce240;font:28px/1 "EB Garamond";border-radius:50%;width:36px;height:36px;transition:transform .25s}
-.print:hover span{transform:rotate(90deg)}
+.print{padding:0;position:relative;border:0;overflow:hidden;background:#fce240;width:100%;max-width:56vh;justify-self:end}
+.print img{display:block;width:100%;height:auto;}
 .invitation section{max-width:460px}
 .kicker{font:italic 24px/1.1 "EB Garamond";letter-spacing:-.04em;color:#fce240}
 .invitation h1{font-size:clamp(46px,5.25vw,76px);letter-spacing:-.055em;line-height:1;margin:10px 0 17px;text-wrap:balance}
@@ -33,15 +29,13 @@
 .extras{display:flex;gap:24px;margin-top:14px;font:italic 18px "EB Garamond";letter-spacing:-.035em}
 .extras button,.extras a{font:inherit;letter-spacing:inherit;text-decoration:underline;text-underline-offset:4px;line-height:44px}
 @media(max-width:760px){.invitation{width:min(90%,490px);grid-template-columns:1fr;gap:28px;padding-top:0}.print{justify-self:center;max-width:min(100%,42vh)}.invitation h1{font-size:clamp(39px,11vw,57px)}.kicker{font-size:21px}.invitation time{margin-top:20px}#request{column-gap:12px;margin-top:23px}.extras{gap:16px;font-size:17px;flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){.print img,.print span,.rsvp span{transition:none}}
+@media(prefers-reduced-motion:reduce){.rsvp span{transition:none}}
 @media(max-width:760px){.screening .mast .home{width:clamp(68px,20vw,98px)}.screening .mast{height:auto}}
 #request .rsvp:focus-visible{outline-color:#fff}
 .invitation{padding-bottom:clamp(52px,9vh,108px)}
 .invitation section{width:100%}
 .invitation h1{margin-top:0;margin-bottom:20px}
 .invitation time{margin:0 0 6px;font-size:clamp(22px,2.1vw,29px)}
-.print span{opacity:0;transition:opacity .2s,transform .25s}
-.print:hover span,.print:focus-visible span,.print[aria-pressed=true] span{opacity:1}
 .booking{margin-top:30px}
 .booking summary{display:inline-flex;align-items:center;justify-content:space-between;gap:46px;color:#0b0b09;background:#fce240;min-height:46px;padding:8px 18px;font:23px/1 "EB Garamond";letter-spacing:-.04em}
 .booking summary:focus-visible{outline-color:white}
@@ -54,3 +48,17 @@
 .caption{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:19px;letter-spacing:-.03em}
 .caption a{padding:10px 0;text-decoration:none}
 @media(max-width:760px){.invitation{gap:24px;padding-bottom:48px}.invitation section{text-align:center}.invitation h1{margin-bottom:10px}.booking{margin-top:18px}.booking form{text-align:left}.teaser{width:94%}.invitation .extras{justify-content:center}.print{max-width:min(82%,38vh)}}
+
+.clasp{position:absolute;width:24%;height:12%;min-height:44px;transform:translate(-50%,-50%);border-radius:50%}
+.clasp:focus-visible{outline:2px solid white;box-shadow:0 0 0 4px #111}
+.clasp::after{content:"";position:absolute;inset:50% auto auto 50%;width:7px;height:7px;border-radius:50%;background:#ffedbb;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #b51a0c}
+.frames{position:absolute;inset:auto 0 0;aspect-ratio:5/3;pointer-events:none}
+.frames img{position:absolute;inset:0;opacity:0}
+.frames img.active{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+.frames img{transition:opacity .22s}
+.clasp::after{animation:glow 2.4s ease-out 2}
+.clasp:nth-of-type(2)::after{animation-delay:.3s}
+.clasp:nth-of-type(3)::after{animation-delay:.6s}
+@keyframes glow{from{box-shadow:0 0 0 0 #fff8cc}to{box-shadow:0 0 0 14px transparent}}
+}

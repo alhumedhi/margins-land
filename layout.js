@@ -1,21 +1,39 @@
 const stage = document.querySelector('.desktop')
 function resize() {
-  stage.style.setProperty('--scale', Math.min(1, document.documentElement.clientWidth / 1256))
+  stage?.style.setProperty('--scale', Math.min(1, document.documentElement.clientWidth / 1256))
 }
 resize()
 window.addEventListener('resize', resize)
-function library(open) {
-  stage.classList.toggle('open', open)
-  stage.querySelectorAll('.toggle').forEach(button => button.setAttribute('aria-expanded', open))
-}
-document.addEventListener('click', event => library(event.target.closest('.toggle') && !stage.classList.contains('open') ? true : false))
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') library(false)
+const library = document.querySelector('.mast details')
+document.addEventListener('click', event => {
+  if (!library.contains(event.target)) library.open = false
 })
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && library.open) {
+    library.open = false
+    library.querySelector('summary').focus()
+  }
+})
+const film = document.querySelector('video')
+if (film) {
+  const button = document.querySelector('.playback')
+  function sync() {
+    button.textContent = film.paused ? '▶' : 'Ⅱ'
+    button.setAttribute('aria-label', (film.paused ? 'Play' : 'Pause') + ' background video')
+  }
+  film.addEventListener('play', sync)
+  film.addEventListener('pause', sync)
+  button.addEventListener('click', () => film.paused ? film.play() : film.pause())
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    film.autoplay = false
+    film.pause()
+  }
+  sync()
+}
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => entry.target.classList.toggle('dim', !entry.isIntersecting))
 }, { rootMargin: '0px 0px -15% 0px' })
-stage.querySelectorAll('.reveal').forEach(block => observer.observe(block))
+stage?.querySelectorAll('.reveal').forEach(block => observer.observe(block))
 if (document.body.classList.contains('page5')) {
   function scrollColors() {
     const y = window.scrollY / Number(stage.style.getPropertyValue('--scale'))

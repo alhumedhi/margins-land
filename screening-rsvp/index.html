@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screening RSVP — The Shanghai Cut · Margins</title>
+<meta name="description" content="The Shanghai Cut, a Margins documentary about the qipao and neo-Chinese fashion. Request a seat for Sunday, February 7, 2027 at 7 PM.">
+<meta property="og:image" content="https://margins.land/screening-rsvp/poster.jpg">
+<link rel="icon" href="../media/1-2.png">
+<link rel="stylesheet" href="../margins.css?v=screen1">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body class="screening">
+<nav class="mast" aria-label="Main">
+  <details><summary>The Library <b>+</b></summary>
+    <aside><a href="../volume1sf/">Volume 1: San Francisco</a><a href="../volume2nyc/">Volume 2: New York City</a></aside>
+  </details>
+  <a class="lab" href="../laboratory/">The Laboratory</a>
+  <a class="home" href="../" aria-label="Margins home"><img src="../media/1-2.png" alt="Margins"></a>
+  <a class="screen" href="../screening-rsvp/">Screening RSVP</a>
+  <a class="about" href="../about/">About</a>
+  <a class="ig" href="https://www.instagram.com/bymargins/">Instagram</a>
+</nav>
+<main class="invitation">
+  <button class="print" aria-label="Enlarge The Shanghai Cut poster" aria-pressed="false">
+    <img src="poster.jpg" srcset="poster.jpg 720w, the-shanghai-cut.png 2160w" sizes="(max-width:760px) 90vw, 42vw" width="2160" height="2700" alt="The Shanghai Cut. Black halftone qipao with three red frog closures on yellow paper.">
+    <span aria-hidden="true">+</span>
+  </button>
+  <section aria-labelledby="film">
+    <div class="kicker">Screening RSVP</div>
+    <h1 id="film">The Shanghai Cut</h1>
+    <p class="synopsis">A Margins documentary about neo-Chinese fashion, told through the qipao across three generations of one family.</p>
+    <time datetime="2027-02-07T19:00">Sunday, February 7, 2027 <i>at</i> 7 PM</time>
+    <p class="venue">Venue to be announced</p>
+    <form id="request">
+      <label for="guest">Your name</label>
+      <input id="guest" autocomplete="name" required maxlength="70" placeholder="First and last name">
+      <div class="count"><span>Seats</span><button type="button" id="less" aria-label="Remove one seat" disabled>−</button><output aria-live="polite">1</output><button type="button" id="more" aria-label="Add one seat">+</button></div>
+      <button class="rsvp">RSVP by email <span aria-hidden="true">↗</span></button>
+      <p class="note">Send the draft in your email app. Your seat is confirmed when Margins replies.</p>
+      <div id="fallback" hidden role="status">No email app? Send your name and seat count to <a href="mailto:margins.popup@gmail.com">margins.popup@gmail.com</a>.</div>
+    </form>
+    <div class="extras"><a href="shanghai-cut.ics" download>Add to calendar</a><button type="button" id="share">Copy screening link</button></div>
+  </section>
+</main>
+<script src="../layout.js?v=screen1"></script>
+<script src="screen.js"></script>
+</body></html>

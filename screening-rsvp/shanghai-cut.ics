@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Margins//The Shanghai Cut//EN
+BEGIN:VEVENT
+UID:shanghai-cut-20270207@margins.land
+DTSTAMP:20261222T015721Z
+DTSTART:20270207T190000
+SUMMARY:The Shanghai Cut — Margins screening
+DESCRIPTION:Venue to be announced. Request seats separately by email.
+URL:https://margins.land/screening-rsvp/
+STATUS:TENTATIVE
+END:VEVENT
+END:VCALENDAR

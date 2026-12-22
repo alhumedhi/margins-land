@@ -100,3 +100,57 @@ details[open] aside{background:black;padding:12px;z-index:5}
 .page5 .desktop :is(.n35,.n40){visibility:hidden}
 .page4 .desktop .n7{display:block}
 @media(max-width:760px){.page1 video{filter:brightness(.82)}}
+
+/* Shared navigation */
+nav.mast{display:flex;position:relative;align-items:center;width:min(92%,1120px);padding:0;margin:0 auto;height:136px;gap:clamp(16px,2.4vw,36px);font:clamp(18px,1.7vw,22px)/1 "EB Garamond",serif;letter-spacing:-.04em;z-index:500;flex-wrap:nowrap}
+.mast .home{position:absolute;left:50%;transform:translateX(-50%);width:clamp(82px,10.6vw,136px)}
+.mast .screen{margin-left:auto}
+.mast summary,.mast a{display:flex;align-items:center;min-height:44px;white-space:nowrap;transition:color .15s}
+.mast summary::-webkit-details-marker{display:none}
+.mast b{display:inline-block;margin-left:7px;transition:transform .2s}
+.mast aside{left:-10px;top:calc(50% + 20px);padding:4px 14px 8px;background:#000;font-size:.95em}
+.mast aside a{min-height:36px}
+.page3 .mast aside,.page4 .mast aside{background:#fff}
+.page3 .mast summary:hover,.page4 .mast summary:hover,.page4 .mast b,.page3 .mast b{color:#d30018}
+.page1 .mast,.page3 .mast,.page4 .mast,.page5 .mast,.page6 .mast,.page2 .mast{position:absolute;left:50%;transform:translateX(-50%);top:0}
+.page1 .mast{font-size:clamp(20px,2vw,25px);width:min(93%,1198px);text-shadow:0 1px 5px #000b}
+.page1 .mast aside{background:#090909c9}
+.page1 .mast .screen,.screening .mast .screen{color:#ffe600}
+.page1 .mast .screen:hover{color:white}
+.page1 .hero,.page1 .n10{text-shadow:0 1px 5px #000a}
+.playback{position:absolute;right:3.5%;bottom:18px;z-index:501;background:transparent;color:white;font:16px Inter,sans-serif;border:none;cursor:pointer;width:44px;height:44px;text-shadow:0 1px 5px black}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.page5 .item a:has(>span)::after{pointer-events:none}
+.page5 :is(.n31,.n32,.n43,.n44,.n53,.n54) a{display:inline-block;padding:10px;margin:-10px}
+.page5 .n68 a::before{content:"";position:absolute;inset:-9px -23px -9px -14px}
+@media(min-width:761px) and (max-width:1080px){nav.mast{height:104px;gap:16px;font-size:17px}.page1 .mast{font-size:20px}}
+@media(max-width:760px){
+body:not(.page1) nav.mast,.page1 nav.mast{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"library logo rsvp" "lab about social";height:auto;width:92%;gap:0 6px;padding:12px 0;font-size:clamp(15px,4.35vw,19px);justify-items:center}
+body:not(.page1) nav.mast{position:relative;left:auto;transform:none;margin-bottom:12px}
+.mast details{grid-area:library;justify-self:start}
+.mast .home{grid-area:logo;position:static;transform:none;width:clamp(68px,20vw,98px)}
+.mast .lab{grid-area:lab;justify-self:start}
+.mast .about{grid-area:about}
+.mast .screen{grid-area:rsvp;justify-self:end}
+.mast .ig{grid-area:social;justify-self:end}
+.mast aside{top:56px;z-index:5}
+.mast aside a{min-height:44px}
+.page1 .mast{grid-template-areas:"library lab about" "rsvp rsvp social"!important}
+.page1 .mast .screen{justify-self:start;margin:0}
+.page1 .mast .about{justify-self:end}
+.page1 .hero{top:max(52%,245px)}
+.page1{min-height:480px;position:relative}
+.page2 main>a:first-child{display:none}
+.page6 h1{margin-top:0}
+}
+@media(max-width:760px){
+  .page1{min-height:max(480px,100dvh)}
+  .page1::before{content:"";position:absolute;inset:0 0 auto;height:165px;pointer-events:none;background:linear-gradient(#0008,transparent)}
+  .page1 nav.mast .lab{justify-self:center}
+  .page1 .mast aside{background:#090909}
+  .page1 .hero{top:max(50%,245px)}
+  .mast .home img{width:100%}
+}
+@media(min-width:761px){
+  .page1::before{content:"";position:absolute;inset:0 0 auto;height:180px;pointer-events:none;background:linear-gradient(#0006,transparent)}
+}

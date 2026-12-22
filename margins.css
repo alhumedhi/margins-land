@@ -10,7 +10,6 @@ nav a{text-decoration:none}
 summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 b{color:#ffe600}
-details[open] b{display:inline-block;transform:rotate(45deg)}
 aside{position:absolute;background:#fff;color:#111;padding:12px 18px;font-style:italic;line-height:1.75}
 aside a{display:block}
 a:hover,summary:hover{color:#ffe600;background:#111}
@@ -18,7 +17,6 @@ header{text-align:center;margin:0 auto 55px}
 header img{width:143px}
 img{max-width:100%;vertical-align:middle}
 video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:brightness(1)}
-.page1{text-shadow:none}
 .hero{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;width:min(90%,460px)}
 .hero img{width:241px}
 .hero h1,.hero p{margin:0}
@@ -111,14 +109,13 @@ nav.mast{display:flex;position:relative;align-items:center;width:min(92%,1120px)
 .mast aside{left:-10px;top:calc(50% + 20px);padding:4px 14px 8px;background:#000;font-size:.95em}
 .mast aside a{min-height:36px}
 .page3 .mast aside,.page4 .mast aside{background:#fff}
-.page3 .mast summary:hover,.page4 .mast summary:hover,.page4 .mast b,.page3 .mast b{color:#d30018}
+.page4 .mast b,.page3 .mast b{color:#d30018}
 .page1 .mast,.page3 .mast,.page4 .mast,.page5 .mast,.page6 .mast,.page2 .mast{position:absolute;left:50%;transform:translateX(-50%);top:0}
-.page1 .mast{font-size:clamp(20px,2vw,25px);width:min(93%,1198px);text-shadow:0 1px 5px #000b}
+.page1 .mast{font-size:clamp(20px,2vw,25px);width:min(93%,1198px)}
 .page1 .mast aside{background:#090909c9}
-.page1 .mast .screen,.screening .mast .screen{color:#ffe600}
+.page1 .mast .screen{color:#ffe600}
 .page1 .mast .screen:hover{color:white}
-.page1 .hero,.page1 .n10{text-shadow:0 1px 5px #000a}
-.playback{position:absolute;right:3.5%;bottom:18px;z-index:501;background:transparent;color:white;font:16px Inter,sans-serif;border:none;cursor:pointer;width:44px;height:44px;text-shadow:0 1px 5px black}
+.playback{position:absolute;right:3.5%;bottom:18px;z-index:501;background:transparent;color:white;font:16px Inter,sans-serif;border:none;cursor:pointer;width:44px;height:44px}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .page5 .item a:has(>span)::after{pointer-events:none}
 .page5 :is(.n31,.n32,.n43,.n44,.n53,.n54) a{display:inline-block;padding:10px;margin:-10px}
@@ -160,13 +157,9 @@ body:not(.page1) nav.mast{position:relative;left:auto;transform:none;margin-bott
 .page4,.page3{--accent:#bc1420}
 body nav.mast{width:var(--gutter);font-size:clamp(17px,1.7vw,22px);letter-spacing:-.03em}
 .mast :is(a,summary),.volumes a,.page2 main a{transition:color .18s;text-underline-offset:.2em}
-.mast :is(a,summary):is(:hover,:focus-visible),.mast [aria-current],.mast .current-volume summary,.volumes a:hover,.page2 main a:hover{color:var(--accent)}
-.mast [aria-current],.mast .current-volume summary,.mast a:not(.home):hover{text-decoration:underline;text-decoration-thickness:1px}
 .mast details{position:relative}
 .mast details aside{top:100%;left:-12px;padding:8px 12px 12px;line-height:1.15;font-style:normal}
 .mast details[open] aside{animation:appear .18s ease-out}
-.mast details b{transition:transform .18s}
-.mast details[open] b{transform:rotate(135deg)}
 .page1 .hero img,.mast .home img{transition:transform .22s}
 .page1 .hero img:hover,.mast .home:hover img{transform:rotate(-3deg) scale(1.035)}
 :is(.page1,.page2,.page4) main{display:block;width:var(--gutter)}
@@ -241,6 +234,11 @@ body:not(.page1) nav.mast,.page1 nav.mast{width:90%;font-size:clamp(14px,4.2vw,1
 }
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important;animation:none!important}}
 .game-preview span img{inset:0}
-.page1 .hero p{text-shadow:0 1px 5px #000,0 1px 14px #0009}
 @media(min-width:761px) and (max-width:880px){body nav.mast{gap:12px;font-size:16px}}
 @media(max-width:360px){body:not(.page1) nav.mast .home{width:60px}}
+
+.mast :is(a,summary):hover{background:none;color:inherit;opacity:.78}
+.mast summary b{display:inline-grid;place-items:center;width:12px;line-height:1;font-size:0}
+.mast summary b::before{content:"";width:11px;height:11px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.mast details[open] b::before{background-size:100% 1.5px,0 0}
+.mast a,.mast summary{transition:opacity .16s;text-decoration:none}

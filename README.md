@@ -14,3 +14,5 @@ Edit the HTML files on GitHub with the pencil button. Choose **Commit changes** 
 Change the text between tags. Link destinations are in href attributes. Replace images in media with files of the same name or upload new ones and update the src attributes. Shared styles are in style.css. Navigation is in each page. Keep file names lowercase. Only upload public material.
 
 For a local preview run `python3 -m http.server 8000` from this directory and open http://localhost:8000/.
+
+Each page contains a flowing phone layout before the desktop section and the original positioned desktop design inside the desktop section. Edit both versions when replacing shared copy or images. Keep the existing widths and check for overflow after changing longer passages. The Library opens with a click. The desktop image swaps are in style.css and the scroll colors are in layout.js. Fonts and their licenses are in fonts/.

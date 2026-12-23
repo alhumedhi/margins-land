@@ -107,3 +107,6 @@ body:has(.large){overflow:hidden}
 .send:hover:not(:focus-visible) small{opacity:0}
 }
 @media(min-width:761px){.screening nav.mast{height:clamp(104px,11vw,136px)}}
+
+@media(min-width:761px){.invitation{grid-template-columns:.84fr 1fr;width:min(90%,1024px,max(750px,116svh))}}
+@media(max-width:760px){.invitation .print{max-width:min(65%,22svh)}}

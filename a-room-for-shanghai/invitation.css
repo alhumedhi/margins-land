@@ -28,3 +28,17 @@ footer{border-top:1px solid white;border-bottom:none;margin:64px 0 28px;font:cla
 footer a:hover{color:white}
 @media(max-width:960px){.lead{grid-template-columns:1fr}.lead>div{display:grid;grid-template-columns:1fr 1fr;gap:5vw}.lead section+section{margin:0}#hosting{grid-template-columns:1fr}}
 @media(max-width:640px){header img{width:78px}header{font-size:10px}h1{margin:32px 0 22px}.lead>div,.film,dl{grid-template-columns:1fr}.lead>div,.lead,.film{gap:36px}.film img{justify-self:start;width:70%}dl{gap:6px}dd+dt{margin-top:16px}dt{color:#fce240}footer{align-items:start;flex-direction:column}#hosting h2{margin:0}}
+.intro{display:grid;grid-template-columns:1.55fr 1fr;gap:7vw;align-items:center}
+.intro>div{max-width:620px}
+.intro .quote{font-size:clamp(38px,4.7vw,70px)}
+.portrait{width:min(100%,390px);justify-self:end}
+.portrait img{width:100%;height:auto;display:block}
+.archive{margin:clamp(36px,5vw,72px) 0}
+.archive div{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1vw,16px)}
+.archive img{width:100%;aspect-ratio:1;object-fit:cover}
+figcaption a,.jump a{text-decoration:none}
+.jump{font:italic 22px "EB Garamond";color:#fce240}
+.jump a:hover{color:white}
+.lead{border-top:1px solid white;padding-top:clamp(32px,4vw,64px)}
+@media(max-width:960px){.lead{grid-template-columns:1fr}.lead section{max-width:640px}.intro{gap:4vw;grid-template-columns:1.25fr 1fr}}
+@media(max-width:680px){.intro{grid-template-columns:1fr;gap:28px}.portrait{width:82%;justify-self:start}.archive div{grid-template-columns:1fr 1fr}.intro .quote{font-size:36px}}

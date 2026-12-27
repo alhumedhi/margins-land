@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="900">
 <link rel="icon" href="../media/1-2.png">
 <link rel="stylesheet" href="../margins.css?v=edition10">
-<link rel="stylesheet" href="film.css?v=2">
+<link rel="stylesheet" href="film.css?v=3">
 </head>
 <body>
 <nav class="mast" aria-label="Main">
@@ -37,16 +37,17 @@
 <header>
 <p class="byline">A documentary by Margins</p>
 <h1>The Shanghai Cut</h1>
-<p class="lead">Our first documentary explores the rise of Neo-Chinese fashion through the story of one dress, the qipao.</p>
 </header>
 <figure>
-<video id="scenes" muted playsinline loop poster="shanghai.jpg" src="shanghai.mp4" aria-label="Scenes from the film, from the sewing machine to the streets of Shanghai"></video>
-<figcaption><button id="watch" aria-haspopup="dialog">▶　Watch the trailer　<span>01:30</span></button><button id="motion">Play motion</button></figcaption>
+<video autoplay muted playsinline loop controls poster="family.jpg" src="trailer.mp4" aria-label="The Shanghai Cut official trailer with English subtitles"></video>
+<figcaption hidden>
+<button id="toggle">Play</button>
+<input type="range" min="0" max="90" step="0.1" value="0" aria-label="Trailer position">
+<button id="sound">Sound on</button>
+<button id="expand" aria-label="Fullscreen"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg></button>
+</figcaption>
 </figure>
-<dialog aria-label="Official trailer">
-<button id="close">Close ×</button>
-<video controls playsinline preload="none" poster="family.jpg" src="trailer.mp4" aria-label="The Shanghai Cut official trailer with English subtitles"></video>
-</dialog>
+<p class="lead">Our first documentary explores the rise of Neo-Chinese fashion through the story of one dress, the qipao.</p>
 <section>
 <h2>Synopsis</h2>
 <div>
@@ -71,5 +72,5 @@
 </main>
 <footer class="volumes"><a href="../volume2nyc/">← Volume 2 · New York City</a><a href="./" aria-current="page">Volume 3 · Shanghai</a></footer>
 <script src="../layout.js?v=edition10"></script>
-<script src="film.js"></script>
+<script src="film.js?v=3"></script>
 </body></html>

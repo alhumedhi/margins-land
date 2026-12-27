@@ -1,20 +1,23 @@
 body>main{display:block;width:min(91%,1280px);padding:0 0 60px}
-article header{margin:2vh auto 4.5vh;text-align:center}
+article header{margin:0 auto 2vh;text-align:center}
 article p,figure,h1,h2{margin:0}
 .byline,h2{font:normal clamp(21px,2vw,30px)/1.1 "EB Garamond",serif;color:#ffe11c;letter-spacing:-.025em}
-h1{font:400 min(11vw,155px)/1 "EB Garamond",serif;letter-spacing:-.064em;margin:.09em 0 .15em}
+h1{font:400 min(11vw,15vh,155px)/1 "EB Garamond",serif;letter-spacing:-.064em;margin:.09em 0 .15em}
 .lead{font:clamp(18px,1.68vw,25px)/1.33 Inter,sans-serif;letter-spacing:-.035em;max-width:35em;margin:auto;text-wrap:balance}
 article video{position:static;display:block;width:100%;height:auto;z-index:auto;object-fit:contain}
-#scenes{aspect-ratio:3}
-figcaption{display:flex;justify-content:space-between;align-items:center}
-article button{font:inherit;letter-spacing:-.02em;color:white;padding:13px 0;background:none;border:0;cursor:pointer}
-#watch,article a{color:#ffe11c;text-decoration:none}
-#motion,#watch span{font:14px Inter,sans-serif;color:white}
-article button:hover,article a:hover{text-decoration:underline;text-underline-offset:4px}
-dialog{width:min(94vw,138vh);background:black;color:white;padding:0;border:0;text-align:right}
-dialog::backdrop{background:rgba(0,0,0,.96)}
-dialog video{max-height:80dvh;aspect-ratio:5/3}
-body:has(dialog[open]){overflow:hidden}
+figure{width:min(100%,930px,max(60vw,94vh));margin:auto;background:#000}
+figure:fullscreen{width:100%;display:flex;flex-direction:column;justify-content:center}
+figure:fullscreen video{max-height:calc(100dvh - 50px)}
+article video{aspect-ratio:5/3;cursor:pointer}
+figcaption:not([hidden]){display:flex;gap:12px;align-items:center}
+article button{font:16px "EB Garamond",serif;color:white;min-height:44px;padding:0;background:none;border:0;cursor:pointer}
+#toggle{min-width:44px;text-align:left}
+#expand{display:grid;place-items:center;width:44px;margin-right:-10px}
+#expand[hidden]{display:none}
+article a,article button:hover{color:#ffe11c;text-decoration:none}
+figcaption input{appearance:none;flex:1;min-width:0;height:40px;cursor:pointer;margin:0;background:linear-gradient(to right,#ffe11c var(--progress,0%),#666 0) center/100% 2px no-repeat}
+figcaption input::-webkit-slider-thumb{appearance:none;background:#ffe11c;width:7px;height:7px;border-radius:50%}
+article .lead{margin:36px auto 0;text-align:center}
 article section{display:grid;grid-template-columns:32% 1fr;max-width:930px;margin:clamp(54px,7vw,105px) auto 0;font:clamp(18px,1.52vw,22px)/1.46 Inter,sans-serif;letter-spacing:-.025em}
 section p+p{margin-top:1em}
 .signature{font:1.13em/1.24 "EB Garamond",serif}
@@ -22,7 +25,7 @@ section p+p{margin-top:1em}
 article header{margin:32px auto}
 h1{font-size:11.8vw;margin:.25em 0}
 .lead{font-size:17px;text-wrap:pretty}
-#scenes{aspect-ratio:1.8;object-fit:cover}
+
 article section{display:block}
 h2{margin-bottom:16px;font-size:27px}
 }

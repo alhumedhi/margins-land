@@ -18,8 +18,8 @@ find('#request').onsubmit = event => {
     guest.setCustomValidity('Please enter your email.')
     return guest.reportValidity()
   }
-  const subject = 'The Shanghai Cut RSVP · February 7, 2027'
-  const body = `Hi Margins,\n\nI’d like to request ${seats} ${seats === 1 ? 'seat' : 'seats'} for The Shanghai Cut on February 7 at 7 PM. Please let me know if you can confirm and where to go.\n\nContact: ${email}`
+  const subject = 'The Shanghai Cut RSVP · February 6, 2027'
+  const body = `Hi Margins,\n\nI’d like to request ${seats} ${seats === 1 ? 'seat' : 'seats'} for The Shanghai Cut on February 6 at 4 PM ET. Please let me know if you can confirm and where to go.\n\nContact: ${email}`
   find('#fallback').hidden = false
   location.href = 'mailto:margins.popup@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
 }
